@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Threads Login - Neo-Sleek Edition</title>
+
+<style>
+*{
+    box-sizing: border-box;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+    background-color: #0b0f19; 
+    color: #94a3b8;
+}
+
+/* Premium Midnight Canvas Background Layer */
+.rings {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    background: linear-gradient(180deg, #0b0f19 0%, #070a10 100%);
+    z-index: 1;
+}
+
+/* Translucent sleek background circles (SVG container optimized for ultra-crisp text rendering) */
+.ring-svg {
+    position: absolute;
+    width: 380px;
+    height: 380px;
+    overflow: visible;
+    filter: drop-shadow(0px 10px 40px rgba(0, 0, 0, 0.3));
+}
+
+/* Ring Positioning & Scaling Layouts */
+.r1 {
+    top: -140px;
+    left: -140px;
+    filter: drop-shadow(0 0 60px rgba(96, 165, 250, 0.15));
+}
+
+.r2 {
+    top: -100px;
+    right: -100px;
+    transform: scale(.8) rotate(45deg);
+    filter: drop-shadow(0 0 60px rgba(167, 139, 250, 0.15));
+}
+
+.r3 {
+    bottom: -120px;
+    left: -120px;
+    transform: scale(.85) rotate(-15deg);
+}
+
+.r4 {
+    bottom: -140px;
+    right: 120px;
+    transform: scale(.75) rotate(30deg);
+}
+
+/* LOGIN CONTAINER */
+.container {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+}
+
+.login-box {
+    width: 434px;
+    text-align: center;
+    background: rgba(19, 26, 42, 0.6);
+    padding: 40px;
+    border-radius: 24px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+}
+
+.title {
+    color: white;
+    font-size: 22px;
+    font-weight: 800;
+    margin-bottom: 30px;
+    letter-spacing: -0.5px;
+}
+
+input {
+    width: 100%;
+    height: 60px;
+    background: #131a2a;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 14px;
+    padding: 0 20px;
+    margin-bottom: 14px;
+    color: #f1f5f9;
+    font-size: 16px;
+    transition: all 0.2s;
+}
+
+input:focus {
+    outline: none;
+    border-color: #60a5fa;
+    box-shadow: 0 0 12px rgba(96, 165, 250, 0.2);
+}
+
+input::placeholder {
+    color: #475569;
+}
+
+.login-btn {
+    width: 100%;
+    height: 60px;
+    border: none;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(29, 78, 216, 0.3);
+    transition: transform 0.2s, opacity 0.2s;
+}
+
+.login-btn:hover {
+    opacity: 0.95;
+    transform: translateY(-1px);
+}
+
+.forgot {
+    margin: 20px 0;
+    font-size: 15px;
+    color: #64748b;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.forgot:hover {
+    color: #60a5fa;
+}
+
+.or {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+    color: #475569;
+    font-size: 14px;
+}
+
+.or span {
+    width: 40px;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.instagram {
+    width: 100%;
+    height: 75px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    padding: 20px;
+    gap: 18px;
+    cursor: pointer;
+    color: #e2e8f0;
+    transition: all 0.2s;
+}
+
+.instagram:hover {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: rgba(255, 255, 255, 0.15);
+}
+
+.logo {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+.account {
+    text-align: left;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.arrow {
+    margin-left: auto;
+    font-size: 24px;
+    color: #64748b;
+}
+
+/* FOOTER */
+.footer {
+    margin-top: 40px;
+    text-align: center;
+    color: #475569;
+    font-size: 13px;
+}
+
+.footer span {
+    margin-left: 10px;
+    cursor: pointer;
+}
+
+.footer span:hover {
+    color: #64748b;
+}
+
+/* QR SECTION */
+.qr {
+    position: absolute;
+    right: 40px;
+    bottom: 40px;
+    text-align: center;
+    color: #64748b;
+    font-size: 14px;
+    font-weight: 500;
+    z-index: 2;
+}
+
+.qrbox {
+    margin-top: 15px;
+    width: 160px;
+    height: 160px;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 16px;
+    background: #131a2a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.qr-image {
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 6px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="rings">
+    <svg class="ring-svg r1" viewBox="0 0 200 200">
+        <circle cx="100" cy="100" r="82" fill="#131a2a" stroke="rgba(255, 255, 255, 0.03)" stroke-width="1.2" />
+        <path id="textTrack1" fill="none" d="M 100,18 A 82,82 0 1,1 99.9,18 Z" />
+        <text fill="rgba(96, 165, 250, 0.22)" font-size="10.5" font-weight="900" letter-spacing="4">
+            <textPath href="#textTrack1">THREADS • THREADS • THREADS • THREADS • </textPath>
+        </text>
+    </svg>
+
+    <svg class="ring-svg r2" viewBox="0 0 200 200">
+        <circle cx="100" cy="100" r="82" fill="#131a2a" stroke="rgba(255, 255, 255, 0.03)" stroke-width="1.2" />
+        <path id="textTrack2" fill="none" d="M 100,18 A 82,82 0 1,1 99.9,18 Z" />
+        <text fill="rgba(167, 139, 250, 0.22)" font-size="10.5" font-weight="900" letter-spacing="4">
+            <textPath href="#textTrack2">THREADS • THREADS • THREADS • THREADS • </textPath>
+        </text>
+    </svg>
+
+    <svg class="ring-svg r3" viewBox="0 0 200 200">
+        <circle cx="100" cy="100" r="82" fill="#131a2a" stroke="rgba(255, 255, 255, 0.03)" stroke-width="1.2" />
+        <path id="textTrack3" fill="none" d="M 100,18 A 82,82 0 1,1 99.9,18 Z" />
+        <text fill="rgba(148, 163, 184, 0.15)" font-size="10.5" font-weight="900" letter-spacing="4">
+            <textPath href="#textTrack3">THREADS • THREADS • THREADS • THREADS • </textPath>
+        </text>
+    </svg>
+
+    <svg class="ring-svg r4" viewBox="0 0 200 200">
+        <circle cx="100" cy="100" r="82" fill="#131a2a" stroke="rgba(255, 255, 255, 0.03)" stroke-width="1.2" />
+        <path id="textTrack4" fill="none" d="M 100,18 A 82,82 0 1,1 99.9,18 Z" />
+        <text fill="rgba(148, 163, 184, 0.15)" font-size="10.5" font-weight="900" letter-spacing="4">
+            <textPath href="#textTrack4">THREADS • THREADS • THREADS • THREADS • </textPath>
+        </text>
+    </svg>
+</div>
+
+<div class="container">
+    <div class="login-box">
+        <div class="title">Log in to your account</div>
+
+        <input id="username" placeholder="Username, phone or email">
+        <input id="password" type="password" placeholder="Password">
+
+        <button class="login-btn" onclick="login()">Log in</button>
+
+        <div class="forgot">Forgot password?</div>
+
+        <div class="or">
+            <span></span>or<span></span>
+        </div>
+
+        <button class="instagram">
+            <img class="logo" src="instagram.png" alt="Instagram Logo">
+            <div class="account">Continue with Instagram</div>
+            <div class="arrow">›</div>
+        </button>
+
+        <div class="footer">
+            © 2026
+            <span>Threads</span>
+            <span>Terms</span>
+            <span>Privacy</span>
+            <span>Cookies</span>
+        </div>
+    </div>
+</div>
+
+<div class="qr">
+    Scan to get the app
+    <div class="qrbox">
+        <img class="qr-image" src="qr.png" alt="QR Code">
+    </div>
+</div>
+
+<script>
+function login(){
+    let user = document.getElementById("username").value;
+    let pass = document.getElementById("password").value;
+
+    if(user === "kyle" && pass === "12345"){
+        window.location.href = "kyle.html";
+    }
+    else if(user === "harry" && pass === "12345"){
+        window.location.href = "bobo3.html";
+    }
+    else {
+        alert("Invalid username or password ❌");
+    }
+}
+</script>
+
+</body>
+</html>
